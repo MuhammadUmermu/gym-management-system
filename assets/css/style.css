@@ -1,0 +1,151 @@
+/* ==========================================================================
+   IRON TEMPLE SYSTEMS v2.1 - CORE CSS ARCHITECTURE (HIGH-CONTRAST UPDATE)
+   ========================================================================== */
+
+/* --- 1. System Variable Configuration Matrix --- */
+:root {
+    --bg-master: #0b0f13;          /* Deep void space background */
+    --bg-card: #14191f;            /* High-contrast elevation container */
+    --bg-input: #1b222a;           /* Form input chamber */
+    --neon-blue: #0dcaf0;          /* Admin console accent indicator */
+    --member-gold: #ffc107;        /* Member self-service premium tint */
+    --text-primary: #f8fafc;       /* Ultra-crisp reading white */
+    --text-secondary: #94a3b8;     /* Visible legible subtitle gray */
+    --border-dim: #2a3441;         /* Low-light modular divider line */
+}
+
+/* --- 2. Global Resets & Layout Infrastructure --- */
+body {
+    background-color: var(--bg-master) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Force global readable colors for standard typography blocks */
+h1, h2, h3, h4, h5, h6, p, span, div, li, label {
+    color: var(--text-primary);
+}
+
+/* --- 3. Dynamic Card Engine Styling --- */
+.card-custom {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-dim) !important;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.3s ease;
+}
+
+/* --- 4. Database Records Table Module (CRITICAL FIX) --- */
+.table-custom {
+    background-color: var(--bg-card) !important;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+/* Force headers to always display high-contrast titles */
+.table-custom thead th {
+    background-color: #1a222b !important;
+    color: var(--neon-blue) !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    padding: 14px;
+    border-bottom: 2px solid var(--border-dim) !important;
+}
+
+/* Force data columns and records rows to be perfectly white and visible */
+.table-custom tbody tr {
+    background-color: transparent !important;
+}
+
+.table-custom tbody td {
+    color: var(--text-primary) !important;
+    padding: 14px;
+    border-bottom: 1px solid var(--border-dim) !important;
+    background-color: transparent !important;
+}
+
+/* Subtle row hover state without washing out font color */
+.table-custom.table-hover tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    color: #ffffff !important;
+}
+
+/* --- 5. Form Elements & Keypad Entry Panels --- */
+.form-label {
+    color: var(--text-secondary) !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.form-control, .form-select, .form-control:focus {
+    background-color: var(--bg-input) !important;
+    border: 1px solid var(--border-dim) !important;
+    color: #ffffff !important; /* Forces typed input text to be 100% white */
+    border-radius: 6px;
+    padding: 10px 14px;
+}
+
+.form-control:focus {
+    border-color: var(--neon-blue) !important;
+    box-shadow: 0 0 0 2px rgba(13, 202, 240, 0.2) !important;
+}
+
+/* Fix for disabled/readonly fields background and text visibility */
+.form-control[readonly], .form-control[disabled] {
+    background-color: #0d1116 !important;
+    color: var(--text-secondary) !important;
+    border-color: #1e2631 !important;
+}
+
+/* Input placeholder text visibility override */
+.form-control::placeholder {
+    color: #4b5563 !important;
+}
+
+/* --- 6. Semantic Status Badges & Color Guards --- */
+.text-muted { color: var(--text-secondary) !important; }
+.text-success { color: #10b981 !important; }
+.text-warning { color: #f59e0b !important; }
+.text-info { color: #0dcaf0 !important; }
+.text-danger { color: #ef4444 !important; }
+
+.badge {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* --- 7. Sidebar Navigation Clusters --- */
+.list-group-item {
+    background-color: transparent !important;
+    border-color: var(--border-dim) !important;
+    color: var(--text-primary) !important;
+    padding: 12px 16px;
+    transition: all 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: var(--bg-input) !important;
+    color: #ffffff !important;
+}
+
+/* Active links inside sidebar matrices */
+.list-group-item.active {
+    background-color: var(--neon-blue) !important;
+    border-color: var(--neon-blue) !important;
+    color: #000000 !important; /* Black font for crisp readability on active blue button */
+}
+
+/* --- 8. Alert Dispatch Banners --- */
+.alert {
+    border-radius: 6px;
+    padding: 14px;
+}
+.alert-success { background-color: rgba(16, 185, 129, 0.1) !important; border-color: #10b981 !important; color: #10b981 !important; }
+.alert-warning { background-color: rgba(245, 158, 11, 0.1) !important; border-color: #f59e0b !important; color: #f59e0b !important; }
+.alert-info    { background-color: rgba(13, 202, 240, 0.1) !important; border-color: #0dcaf0 !important; color: #0dcaf0 !important; }
+.alert-danger  { background-color: rgba(239, 68, 68, 0.1) !important; border-color: #ef4444 !important; color: #ef4444 !important; }
